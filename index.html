@@ -1,109 +1,164 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
+<title>Admin Dashboard</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>تسجيل الدخول</title>
 <style>
-body{
+body {
+    margin: 0;
     font-family: Arial;
-    background:#f2f2f2;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    height:100vh;
+    background: #0f172a;
+    color: white;
 }
-.box{
-    background:white;
-    padding:30px;
-    width:320px;
-    border-radius:12px;
-    box-shadow:0 0 10px rgba(0,0,0,0.1);
+
+.header {
+    background: #1e293b;
+    padding: 15px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
 }
-h1{
-    text-align:center;
+
+.container {
+    padding: 15px;
 }
-input{
-    width:100%;
-    padding:12px;
-    margin-top:10px;
-    border:1px solid #ccc;
-    border-radius:8px;
+
+.card {
+    background: #1e293b;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 10px;
 }
-button{
-    width:100%;
-    padding:12px;
-    margin-top:15px;
-    background:#3498db;
-    color:white;
-    border:none;
-    border-radius:8px;
-    font-size:18px;
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 6px;
 }
-.dashboard{
-    display:none;
-    text-align:center;
+
+button {
+    padding: 10px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
 }
-.balance{
-    font-size:30px;
-    margin:20px 0;
-    color:green;
+
+.add {
+    background: #22c55e;
+    color: white;
+    width: 100%;
+}
+
+table {
+    width: 100%;
+    margin-top: 10px;
+    border-collapse: collapse;
+}
+
+td, th {
+    padding: 8px;
+    border-bottom: 1px solid #334155;
+    text-align: left;
+}
+
+.edit {
+    background: #f59e0b;
+    color: black;
+    margin-right: 5px;
+}
+
+.delete {
+    background: #ef4444;
+    color: white;
 }
 </style>
 </head>
+
 <body>
 
-<div class="box" id="loginBox">
-    <h1>تسجيل الدخول</h1>
-
-    <input type="text" id="uid" placeholder="UID">
-    <input type="password" id="password" placeholder="كلمة المرور">
-
-    <button onclick="login()">دخول</button>
-
-    <p id="msg" style="color:red;text-align:center;"></p>
+<div class="header">
+Admin Dashboard Control Panel
 </div>
 
-<div class="box dashboard" id="dashboard">
-    <h1>لوحة المستخدم</h1>
+<div class="container">
 
-    <p>مرحباً <span id="userName"></span></p>
+<div class="card">
+<h3>Add / Edit Number</h3>
+<input id="name" placeholder="Name">
+<input id="value" placeholder="Number / Value">
+<button class="add" onclick="addOrUpdate()">Save</button>
+</div>
 
-    <div class="balance">
-        الرصيد المحقق: $<span id="balance"></span>
-    </div>
+<div class="card">
+<h3>Data List</h3>
+<table id="table">
+<tr><th>Name</th><th>Value</th><th>Action</th></tr>
+</table>
+</div>
 
-    <button onclick="logout()">تسجيل خروج</button>
 </div>
 
 <script>
-const users = [
-    {uid:"mmil", password:"qwas12", balance:150},
-    {uid:"qwas12", password:"7777", balance:90}
-];
+let editIndex = -1;
+let data = JSON.parse(localStorage.getItem("data")) || [];
 
-function login(){
-    const uid = document.getElementById("uid").value;
-    const password = document.getElementById("password").value;
+function render(){
+    let table = document.getElementById("table");
 
-    const user = users.find(
-        u => u.uid === uid && u.password === password
-    );
+    table.innerHTML = "<tr><th>Name</th><th>Value</th><th>Action</th></tr>";
 
-    if(user){
-        document.getElementById("loginBox").style.display = "none";
-        document.getElementById("dashboard").style.display = "block";
+    data.forEach((item, index)=>{
+        let row = table.insertRow();
 
-        document.getElementById("userName").innerText = user.uid;
-        document.getElementById("balance").innerText = user.balance;
-    }else{
-        document.getElementById("msg").innerText = "البيانات غير صحيحة";
+        row.insertCell(0).innerText = item.name;
+        row.insertCell(1).innerText = item.value;
+
+        let action = row.insertCell(2);
+
+        action.innerHTML = `
+            <button class="edit" onclick="editItem(${index})">Edit</button>
+            <button class="delete" onclick="deleteItem(${index})">Delete</button>
+        `;
+    });
+
+    localStorage.setItem("data", JSON.stringify(data));
+}
+
+function addOrUpdate(){
+    let name = document.getElementById("name").value;
+    let value = document.getElementById("value").value;
+
+    if(!name || !value) return;
+
+    if(editIndex === -1){
+        data.push({name, value});
+    } else {
+        data[editIndex] = {name, value};
+        editIndex = -1;
     }
+
+    document.getElementById("name").value = "";
+    document.getElementById("value").value = "";
+
+    render();
 }
 
-function logout(){
-    location.reload();
+function deleteItem(index){
+    data.splice(index, 1);
+    render();
 }
+
+function editItem(index){
+    document.getElementById("name").value = data[index].name;
+    document.getElementById("value").value = data[index].value;
+    editIndex = index;
+}
+
+render();
 </script>
 
 </body>
