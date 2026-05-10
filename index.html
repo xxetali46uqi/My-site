@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تسجيل الدخول</title>
+<style>
+body{
+    font-family: Arial;
+    background:#f2f2f2;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+.box{
+    background:white;
+    padding:30px;
+    width:320px;
+    border-radius:12px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+h1{
+    text-align:center;
+}
+input{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+button{
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+    background:#3498db;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:18px;
+}
+.dashboard{
+    display:none;
+    text-align:center;
+}
+.balance{
+    font-size:30px;
+    margin:20px 0;
+    color:green;
+}
+</style>
+</head>
+<body>
+
+<div class="box" id="loginBox">
+    <h1>تسجيل الدخول</h1>
+
+    <input type="text" id="uid" placeholder="UID">
+    <input type="password" id="password" placeholder="كلمة المرور">
+
+    <button onclick="login()">دخول</button>
+
+    <p id="msg" style="color:red;text-align:center;"></p>
+</div>
+
+<div class="box dashboard" id="dashboard">
+    <h1>لوحة المستخدم</h1>
+
+    <p>مرحباً <span id="userName"></span></p>
+
+    <div class="balance">
+        الرصيد: $<span id="balance"></span>
+    </div>
+
+    <button onclick="logout()">تسجيل خروج</button>
+</div>
+
+<script>
+const users = [
+    {uid:"ali01", password:"12345", balance:150},
+    {uid:"test22", password:"7777", balance:90}
+];
+
+function login(){
+    const uid = document.getElementById("uid").value;
+    const password = document.getElementById("password").value;
+
+    const user = users.find(
+        u => u.uid === uid && u.password === password
+    );
+
+    if(user){
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("dashboard").style.display = "block";
+
+        document.getElementById("userName").innerText = user.uid;
+        document.getElementById("balance").innerText = user.balance;
+    }else{
+        document.getElementById("msg").innerText = "البيانات غير صحيحة";
+    }
+}
+
+function logout(){
+    location.reload();
+}
+</script>
+
+</body>
+</html>
