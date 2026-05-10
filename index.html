@@ -92,7 +92,16 @@ Admin Dashboard Control Panel
 <input id="value" placeholder="Number / Value">
 <button class="add" onclick="addOrUpdate()">Save</button>
 </div>
+<div id="loginBox" style="padding:20px;">
+    <h2>Login</h2>
 
+    <input id="user" placeholder="Username">
+    <input id="pass" type="password" placeholder="Password">
+
+    <button onclick="login()">Login</button>
+</div>
+
+<div id="panel" style="display:none;">
 <div class="card">
 <h3>Data List</h3>
 <table id="table">
@@ -159,7 +168,25 @@ function editItem(index){
 }
 
 render();
-</script>
+</script>const USERNAME = "admin";
+const PASSWORD = "1234";
 
+function login(){
+
+    let user = document.getElementById("user").value;
+    let pass = document.getElementById("pass").value;
+
+    if(user === USERNAME && pass === PASSWORD){
+
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("panel").style.display = "block";
+
+    } else {
+
+        alert("Wrong username or password");
+
+    }
+}
+</div>
 </body>
 </html>
